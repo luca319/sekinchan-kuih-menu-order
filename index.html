@@ -58,7 +58,7 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
   /* ---------- Header ---------- */
-  .hero { padding-top: 26px; padding-bottom: 0; text-align: center; }
+  .hero { padding-top: 20px; padding-bottom: 0; text-align: center; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     margin: 0 0 10px; padding: 5px 12px;
@@ -84,15 +84,25 @@
   .round em.soon { color: #C2412D; }
   .round.closed { background: var(--warn-bg); border-color: #F1DDB8; }
   .round.closed em { color: var(--warn-ink); }
+  /* how to order: 3 round number badges joined by a dotted line */
   .steps {
-    list-style: none; margin: 16px 0 0; padding: 0;
-    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px;
+    list-style: none; margin: 14px auto 0; padding: 12px 6px 10px; max-width: 460px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(74,44,30,.06);
   }
-  .steps li { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
-  .steps li + li::before { content: ''; width: 14px; height: 1px; background: #D5C9BB; margin-right: 2px; }
+  .steps li {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink);
+  }
+  .steps li + li::before {
+    content: ''; position: absolute; top: 15px; left: calc(-50% + 27px); width: calc(100% - 54px); height: 2px;
+    background: repeating-linear-gradient(90deg, #D9C4AD 0 5px, transparent 5px 9px);
+  }
   .steps b {
-    display: grid; place-items: center; width: 20px; height: 20px;
-    border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11.5px;
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--brand); color: var(--brand-ink); font-size: 15px; font-weight: 700;
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
   .rule-chip {
     display: inline-block; margin: 10px 0 0; padding: 5px 12px; border-radius: 999px;
@@ -347,9 +357,9 @@
   <p class="tagline">适耕庄古早味纯手工 · 零防腐剂</p>
   <div class="round" id="round" hidden></div>
   <ol class="steps" aria-label="下单步骤">
-    <li><b>1</b>选糕点</li>
-    <li><b>2</b>填名字和电话</li>
-    <li><b>3</b>生成 PDF</li>
+    <li><b>1</b><span>选糕点</span></li>
+    <li><b>2</b><span>填名字和电话</span></li>
+    <li><b>3</b><span>生成 PDF</span></li>
   </ol>
   <p class="rule-chip" id="rule-chip">每款糕点最少 2 粒 · 合计最少 8 粒</p>
 </header>
