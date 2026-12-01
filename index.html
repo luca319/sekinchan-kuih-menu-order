@@ -273,7 +273,7 @@
   }
   .field textarea { resize: vertical; min-height: 64px; }
   .field input:focus, .field textarea:focus { border-color: var(--accent); background: #fff; }
-  .field.error input { border-color: #C2412D; background: #FFF6F4; }
+  .field.error input, .field.error textarea { border-color: #C2412D; background: #FFF6F4; }
   .err { display: none; margin-top: 6px; font-size: 12.5px; color: #C2412D; }
   .field.error .err { display: block; }
   .hint { display: block; margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
@@ -399,9 +399,10 @@
       <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="例如：012-345 6789">
       <small class="hint" id="phone-hint" aria-live="polite"></small>
     </label>
-    <label class="field">
-      <span>备注 Remarks <em>（可选）</em></span>
-      <textarea id="remark" rows="2" maxlength="300" placeholder="例如：想分开装 / 几时拿"></textarea>
+    <label class="field" id="remark-field">
+      <span>备注 Remarks</span>
+      <textarea id="remark" rows="2" maxlength="300" placeholder="日期 地点，例如：12/12 Kepong"></textarea>
+      <small class="err">请填日期和地点，例如：12/12 Kepong</small>
     </label>
     <div class="info-box">
       <h3>付款 &amp; 自取须知</h3>
@@ -732,7 +733,7 @@ $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('open-sheet')) closeSheet(); });
 
 $('#name').addEventListener('input', e => { state.name = e.target.value; $('#name-field').classList.remove('error'); save(); invalidatePdf(); });
-$('#remark').addEventListener('input', e => { state.remark = e.target.value; save(); invalidatePdf(); });
+$('#remark').addEventListener('input', e => { state.remark = e.target.value; $('#remark-field').classList.remove('error'); save(); invalidatePdf(); });
 $('#phone').addEventListener('input', e => { state.phone = e.target.value; $('#phone-field').classList.remove('error'); phoneHint(); save(); invalidatePdf(); });
 $('#phone').addEventListener('blur', e => {          // tidy a complete number into 012-345 6789
   const r = checkPhone(e.target.value);
@@ -1056,6 +1057,11 @@ async function makePdf() {
     return;
   }
   if (state.phone !== ph.pretty) { state.phone = $('#phone').value = ph.pretty; save(); }
+  if (!state.remark.trim()) {               // date and place are needed (relatives' request)
+    $('#remark-field').classList.add('error');
+    $('#remark').focus();
+    return;
+  }
   const no = orderNo();
   const btn = $('#make');
   btn.disabled = true;
